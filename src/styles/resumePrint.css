@@ -1,0 +1,63 @@
+/*
+ * Resume-Only Print Stylesheet (Module 13 Secondary Export)
+ * Prints strictly the resume document in pure black (#000000) on white (#FFFFFF)
+ * A4 portrait pages while hiding all website interface controls and resetting zoom scaling.
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 15mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Remove React app root from print flow so its min-height never generates blank pages */
+  body.printing-resume-only #root {
+    display: none !important;
+  }
+
+  body.printing-resume-only .print-resume-portal,
+  body.printing-resume-only .print-resume-portal * {
+    visibility: visible !important;
+  }
+
+  body.printing-resume-only .print-resume-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-resume-portal .tpl-doc {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .print-resume-portal section {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .print-resume-portal h2,
+  .print-resume-portal h3,
+  .print-resume-portal header {
+    break-after: avoid-page;
+    page-break-after: avoid;
+  }
+}

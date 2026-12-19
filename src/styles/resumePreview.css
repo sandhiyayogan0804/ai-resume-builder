@@ -1,0 +1,55 @@
+/*
+ * Live Preview Viewport & Page Shell Stylesheet (Module 11)
+ * Keeps the outer preview canvas in Cream/Beige while preserving
+ * strict #FFFFFF / #000000 A4 sheets inside.
+ */
+
+.preview-canvas-backdrop {
+  background-color: #e8d5a8;
+  background-image: radial-gradient(rgba(107, 91, 69, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.preview-page-sheet {
+  width: 210mm;
+  height: 297mm;
+  background-color: #ffffff;
+  color: #000000;
+  padding: 16mm 18mm;
+  box-sizing: border-box;
+  border: 1px solid #d4d4d4;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  text-align: left;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.preview-page-sheet--oversized {
+  height: auto;
+  min-height: 297mm;
+  overflow: visible;
+}
+
+.preview-page-sheet * {
+  color: #000000;
+  background-color: transparent;
+}
+
+.preview-measurement-host {
+  position: fixed;
+  left: -99999px;
+  top: 0;
+  width: 210mm;
+  padding: 0 18mm;
+  box-sizing: border-box;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+  background-color: #ffffff;
+  color: #000000;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

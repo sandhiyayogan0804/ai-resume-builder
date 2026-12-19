@@ -1,0 +1,146 @@
+/*
+ * Module 14 – Resume Customization Styles & Website Appearance Preferences
+ *
+ * Strictly enforces separation between:
+ * 1) Resume document styling (.tpl-customizable): Pure #FFFFFF page, #000000 ink only.
+ * 2) Website interface preferences (.ui-density-compact, .ui-text-*, .ui-reduced-motion):
+ *    Affects application chrome ONLY and never leaks into `.tpl-doc` or PDFs.
+ */
+
+/* --- 1. Resume Document Customizable Layer (Pure B&W Enforced) --- */
+.tpl-doc.tpl-customizable,
+.preview-page-sheet.tpl-customizable,
+.preview-measurement-host.tpl-customizable {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  font-family: var(--res-body-font, Georgia, "Times New Roman", serif);
+  font-size: var(--res-body-size, 10pt);
+  line-height: var(--res-line-height, 1.42);
+}
+
+.tpl-doc.tpl-customizable {
+  padding: var(--res-pad-top, 15mm) var(--res-pad-right, 15mm)
+    var(--res-pad-bottom, 15mm) var(--res-pad-left, 15mm);
+}
+
+.tpl-doc--compact.tpl-customizable {
+  padding: 1rem !important;
+  font-size: 9.5px !important;
+  line-height: 1.32 !important;
+}
+
+.tpl-doc.tpl-customizable *,
+.preview-page-sheet.tpl-customizable *,
+.preview-measurement-host.tpl-customizable * {
+  color: #000000 !important;
+  background-color: transparent !important;
+}
+
+.tpl-doc.tpl-customizable .tpl-custom-name,
+.preview-page-sheet.tpl-customizable .tpl-custom-name,
+.preview-measurement-host.tpl-customizable .tpl-custom-name {
+  font-family: var(--res-heading-font, var(--res-body-font));
+  font-size: var(--res-name-size, 18pt);
+}
+
+.tpl-doc.tpl-customizable .tpl-custom-header,
+.preview-page-sheet.tpl-customizable .tpl-custom-header,
+.preview-measurement-host.tpl-customizable .tpl-custom-header {
+  text-align: var(--res-header-align, left);
+}
+
+.tpl-doc.tpl-customizable .tpl-custom-section,
+.preview-page-sheet.tpl-customizable .tpl-custom-section {
+  margin-top: var(--res-section-gap, 14px);
+}
+
+.tpl-doc.tpl-customizable .tpl-custom-heading,
+.preview-page-sheet.tpl-customizable .tpl-custom-heading,
+.preview-measurement-host.tpl-customizable .tpl-custom-heading {
+  font-family: var(--res-heading-font, var(--res-body-font));
+  font-size: var(--res-heading-size, 10.5pt);
+  font-weight: var(--res-heading-weight, 700);
+  text-transform: var(--res-heading-transform, uppercase);
+  text-align: var(--res-heading-align, left);
+}
+
+.tpl-doc.tpl-customizable .tpl-custom-body,
+.preview-page-sheet.tpl-customizable .tpl-custom-body,
+.preview-measurement-host.tpl-customizable .tpl-custom-body {
+  text-align: var(--res-body-align, left);
+  font-size: var(--res-body-size, 10pt);
+  line-height: var(--res-line-height, 1.42);
+}
+
+.tpl-doc.tpl-customizable .tpl-custom-entry {
+  margin-bottom: var(--res-entry-gap, 8px);
+}
+
+.tpl-doc.tpl-customizable .tpl-custom-para {
+  margin-top: var(--res-para-gap, 4px);
+}
+
+/* Custom list markers rendered inline in TemplateSections for full • / - / 1. parity */
+.tpl-custom-bullet-list {
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tpl-custom-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: var(--res-para-gap, 3px);
+}
+
+.tpl-custom-bullet-marker {
+  flex-shrink: 0;
+  min-width: 14px;
+  font-weight: 400;
+  color: #000000;
+}
+
+.tpl-custom-bullet-text {
+  flex: 1;
+  text-align: var(--res-body-align, left);
+  color: #000000;
+}
+
+/* Dividers (strictly black) */
+.tpl-rule-dashed {
+  border: 0;
+  border-top: 1px dashed #000000;
+  margin: 0.25rem 0 0.45rem;
+}
+
+.tpl-rule-none {
+  border: 0;
+  height: 0;
+  margin: 0.15rem 0 0.3rem;
+}
+
+/* --- 2. Website Interface Appearance Preferences (App Chrome ONLY) --- */
+.ui-density-compact .ui-panel-card {
+  padding: 0.875rem !important;
+}
+
+.ui-density-compact .ui-panel-stack {
+  gap: 0.75rem !important;
+}
+
+.ui-text-small .ui-app-content {
+  font-size: 0.875rem;
+}
+
+.ui-text-large .ui-app-content {
+  font-size: 1.0625rem;
+}
+
+.ui-reduced-motion *,
+.ui-reduced-motion *::before,
+.ui-reduced-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
